@@ -1,0 +1,20 @@
+{
+  "name": "staywise-india",
+  "version": "1.0.0",
+  "scripts": {
+    "install:all": "npm install && cd server && npm install && cd ../client && npm install",
+    "dev": "docker-compose up",
+    "dev:local": "npm run server:start & npm run client:start",
+    "start": "docker-compose up -d",
+    "stop": "docker-compose down",
+    "server:start": "cd server && npm run dev",
+    "client:start": "cd client && npm run dev",
+    "ml:train": "cd ml-service && python train_model.py",
+    "ml:start": "cd ml-service && python app.py",
+    "logs": "docker-compose logs -f",
+    "clean": "docker-compose down -v"
+  },
+  "dependencies": {
+    "csv-parser": "^3.2.0"
+  }
+}

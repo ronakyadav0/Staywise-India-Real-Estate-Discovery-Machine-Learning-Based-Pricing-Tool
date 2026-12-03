@@ -1,0 +1,48 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo_data:/data/db
+
+  ml:
+    build: ./ml-service
+    restart: unless-stopped
+    environment:
+      DATA_CSV: /data/AirBnB New York dataset.csv
+    volumes:
+      - ./AirBnB-_New-York_EDA_Data_Vis:/data:ro
+    expose:
+      - '5050'
+
+  api:
+    build: ./server
+    restart: unless-stopped
+    ports:
+      - '5000:5000'
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      MONGO_URI: mongodb://mongo:27017/airbnb_invest
+      JWT_SECRET: ${JWT_SECRET:-change_me_in_production}
+      CLIENT_ORIGIN: http://localhost:8080
+      ML_SERVICE_URL: http://ml:5050
+    depends_on:
+      - mongo
+      - ml
+
+  web:
+    build:
+      context: ./client
+      args:
+        VITE_API_URL: ''
+    restart: unless-stopped
+    ports:
+      - '8080:80'
+    depends_on:
+      - api
+
+volumes:
+  mongo_data:

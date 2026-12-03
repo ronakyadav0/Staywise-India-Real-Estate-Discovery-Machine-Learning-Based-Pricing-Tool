@@ -1,0 +1,3 @@
+# Optional: pip install -r requirements-kaggle.txt
+# Requires Kaggle API credentials: https://www.kaggle.com/settings → Create API token → ~/.kaggle/kaggle.json
+kagglehub>=0.3.1

@@ -1,0 +1,15 @@
+AirBnB-_New-York_EDA_Data_Vis/
+node_modules/
+**/node_modules/
+.env
+**/.env
+!.env.example
+!**/.env.example
+dist/
+**/dist/
+__pycache__/
+*.pyc
+.venv/
+ml-service/artifacts/*.joblib
+.DS_Store
+*.log
